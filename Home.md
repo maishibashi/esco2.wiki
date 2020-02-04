@@ -6,6 +6,9 @@ Welcome to the esco2 wiki!
 **maimai@saxophone:~/forMyPaper/fastq_SpikeIn**
 
 ## bowtie2_SpikeIn.sh 
+**maimai@saxophone:~/forMyPaper/bowtie2_SpikeIn.sh**                                                                                                                                                   
+このスクリプトは、bowtie2を用いてマウスspike-inゲノム入りのヒトリードをマッピングする。初めにマウスゲノムにリードをマッピングする。続いて、マウスにマップされなかったリードをヒトゲノムにマッピングする（以降の解析に使用する）。並行してマウスにマップされたリードもヒトゲノムにマッピングし、マップされたリード数のみ計算する（spike-inによるリード数補正に用いる）。デフォルトではbam形式で出力されるため、これを一旦sam形式に直し、indexによりuniqueリードだけのファイルも作る。
+
 * **ファイル内を編集、入力ファイルの指定**                                                                                                                                                   
 reads1=($(ls ./${dir}2018_025A2019_003ATT3_Esco2.fastq))　　　<- ここを編集し入力ファイルを指定
 * **実行**                                                                                                                                                   
@@ -38,4 +41,13 @@ sample1=(2018_002B_TT0_Mcm7 2018_002B_TT3_Mcm7 2018_002B_TT7_Mcm7 2018_014A_Cont
 * **実行**                                                                                                                                                   
 nohup bash parse2wig_SpikeIn_`2018_025A`.sh > parse2wig_SpikeIn_`2018_025A`.log &　　　　<- 出力先logファイルは対応するrunで作成
 
+# calculating FE/cFE for 100kb bin
+## annotate_100kb.rb
+**maimai@saxophone:~/scriptsByMaishiba/annotate_100kb.rb**                                                                                                                                                   
+このスクリプトは、除外したい領域のbedファイルおよびdrompaのparse2wigで算出された100 bp bin毎のChIP、inputのリード数ファイルを入力とする。始めに、入力されたbedファイル内の各領域と1 bp 以上被るbinを抽出し、該当bin内のinput、ChIPリード数を0に変換する。その後、100 bp binのinput、ChIPリード数を1,000 binずつ積算することで、100 kbp bin内にマップされるinput、ChIPリードの合計を算出して返す。 
+
+* **実行**                                                                                                                                                   
+**maimai@saxophone:~/annotate_100kb.sh**                                                                                                                                                   
+**コマンドライン：**                                                                                                                                                   
+ruby annotate_100kb.rb <chr> <peaklist> <100b binのIP wigfile> <100b binのinput wigfile> <output_prefix>
 
